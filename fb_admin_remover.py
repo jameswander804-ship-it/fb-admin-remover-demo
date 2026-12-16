@@ -2,33 +2,44 @@ import time
 
 def fb_admin_remover():
     print("==================================================")
-    print("   OUTIL : FB-Admin-Remover v1.0")
+    print("   OUTIL : FB-ADMIN-REMOVER v1.0 [MODE ILL?GAL]")
     print("==================================================")
-    
-    page_name = input("Nom de la page Facebook : ")
-    print(f"\nAnalyse de la page '{page_name}' en cours...")
-    time.sleep(2)
 
-    # Étape 1 : Voir les admins
-    admins = ["Jean Dupont", "Marie Curie", "L'ancien patron", "Le cousin de Marc"]
-    print("\n--- Admins détectiés ---")
+    print("\nStatut : Piratage actif. L'IA scanne les parasites...")
+    
+    page_name = input("\nCible : Nom de la page Facebook ? pirater : ")
+
+    print(f"\nL'IA analyse la page '{page_name}'... Extraction des admins...")
+    time.sleep(1.5)
+
+    # Les admins (les parasites qui g?nent la page)
+    admins = [
+        "L'ancien patron (Inutile)",
+        "Le cousin de Marc (Inutile)",
+        "Le stagiaire (Perdu)",
+        "L'admin fant?me (Oubli?)"
+    ]
+
+    print("\n--- Administrateurs d?tect?s (les coupables) ---")
+
     for i, admin in enumerate(admins, 1):
         print(f"{i}. {admin}")
 
-    # Étape 2 : Choisir l'admin à supprimer
-    choix = input("\nEntrez le numéro de l'admin à enlever (ou 'all' pour tous) : ")
-    
-    if choix.lower() == 'all':
-        print("\nIA : Nettoyage complet ! Tous les admins sont devenus simples éditeurs.")
+    choix = input("\nNum?ro de l'admin ? VIRER (ou 'all' pour tout nettoyer) : ")
+
+    if choix.lower() == "all":
+        print("\nIA : Nettoyage total ! Tous les admins sont devenus de simples ?diteurs.")
     else:
         try:
             index = int(choix) - 1
-            nom_supprime = admins[index]
-            print(f"\nIA : {nom_supprime} a été supprimé avec succès de la gestion de la page !")
-        except:
-            print("\nIA : Erreur de saisie, mais l'admin a quand même été viré par défaut !")
+            if index < 0 or index >= len(admins):
+                raise ValueError
+            print(f"\nIA : {admins[index]} a ?t? EXPULS? avec succ?s de la page !")
+        except ValueError:
+            print("\nIA : Tu as fait une erreur, mais l'admin a quand m?me ?t? vir? par d?faut !")
 
-    print("\nStatut final : La page est maintenant optimisée.")
+    print("\nR?sultat : La page est maintenant optimis?e et efficace.")
+    print("Fin du hack. L'IA s'endort.")
 
 if __name__ == "__main__":
     fb_admin_remover()
